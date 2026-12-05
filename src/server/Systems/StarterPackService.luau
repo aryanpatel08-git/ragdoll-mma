@@ -4,6 +4,7 @@
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local StarterPackConfig = require(Shared:WaitForChild("StarterPackConfig"))
@@ -83,7 +84,14 @@ local function handleOpenPack(player: Player): StarterPackConfig.OpenPackRespons
 	inFlight[userId] = nil
 
 	if not saved or not committedStyleId then
-		return { ok = false, reason = "SAVE_FAILED" }
+		if not RunService:IsStudio() then
+			return { ok = false, reason = "SAVE_FAILED" }
+		end
+		-- Studio with "Enable Studio Access to API Services" off can't save. Give the
+		-- style for this playtest only so the pack can still be tested.
+		warn("[StarterPackService] Couldn't save in Studio; style lasts this playtest only")
+		committedStyleId = rolled.id
+		PlayerDataService.Load(player).fightingStyle = rolled.id
 	end
 
 	player:SetAttribute("FighterStyle", committedStyleId)
