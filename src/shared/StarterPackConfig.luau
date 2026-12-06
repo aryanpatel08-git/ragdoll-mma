@@ -8,6 +8,8 @@ export type StyleEntry = {
 	fighterTitle: string,
 	tagline: string,
 	rarity: string,
+	stars: number, -- 1-5, shown on the fighter card
+	portraitImageId: string, -- "rbxassetid://..." for a real portrait; "" draws a built-in one
 	weight: number,
 	accentColor: Color3,
 }
@@ -39,6 +41,8 @@ StarterPackConfig.Styles = {
 		fighterTitle = "THE BOXER",
 		tagline = "FAST HANDS • KNOCKOUT POWER",
 		rarity = "Common",
+		stars = 3,
+		portraitImageId = "",
 		weight = 1,
 		accentColor = Color3.fromRGB(214, 40, 48),
 	},
@@ -48,6 +52,8 @@ StarterPackConfig.Styles = {
 		fighterTitle = "THE WRESTLER",
 		tagline = "HEAVY TAKEDOWNS • MAT DOMINANCE",
 		rarity = "Common",
+		stars = 3,
+		portraitImageId = "",
 		weight = 1,
 		accentColor = Color3.fromRGB(38, 135, 72),
 	},
@@ -57,6 +63,8 @@ StarterPackConfig.Styles = {
 		fighterTitle = "THE KICKBOXER",
 		tagline = "LONG RANGE • SPINNING KICKS",
 		rarity = "Common",
+		stars = 3,
+		portraitImageId = "",
 		weight = 1,
 		accentColor = Color3.fromRGB(20, 130, 132),
 	},
